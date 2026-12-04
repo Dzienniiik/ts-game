@@ -20,7 +20,15 @@
   <li>kluczyki</li>
   <li>ucieczka</li>
 </ul>
+
 <button id="BtnLewo" onclick="idz('lewo')">LEWO</button>
-<button id="BtnPrawo" onclick="idz('prawo')">PRAWO</button>
+<button id="BtnPrawo" onclick="idz('prawo')">PRAWO</button><br>
+<button id="BtnAkcja" onclick="wykonajAkcje()">AKCJA</button>
+<input type="text" id="poleAkcji" placeholder="Podaj akcje..." autocomplete="off">
+<hr>
+<button id="BtnRestart" onclick="start()">RESTART</button>
+<button id="BtnStatus" onclick="status()">STATUS</button>
+<p id="statusGry"></p>
+
 </body>
 </html>

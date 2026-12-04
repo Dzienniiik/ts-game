@@ -22,11 +22,36 @@ function wyczyscBlad(){
   l.textContent = "";
 }
 
+function wyczyscStatus(){
+  const l = document.getElementById("statusGry")
+  l.textContent = "";
+}
+
 function wyczyscEkran(){
   wypiszAkcje("");
   wyczyscBlad();
   wypiszStanGry("");
+  wypiszStatus("");
 }
+
+function wykonajAkcje() {
+  const p = document.getElementById("poleAkcji");
+  const t = p.value.trim().toLowerCase();
+
+  p.value = ""
+
+  akcja(t);
+}
+
+function wypiszStatus(status){
+ const l = document.getElementById("statusGry")
+ l.textContent = status;
+}
+document.getElementById("poleAkcji").addEventListener("keydown", (e) => 
+  {if(e.key === "Enter") wykonajAkcje();
+
+  });
+
 let gra;
 
 function start() {
@@ -98,11 +123,11 @@ function stanEnergii() {
 }
 
 function status() {
-  console.log(`Aktualny status: 
-      Pokój: ${nazwaPokoju(gra.pokoj)}
-      pozostała energia: ${gra.energia}
-      posiadane przedmioty: ${gra.karta ? 'karta' : ''} ${gra.bezpiecznik ? 'bezpiecznik' : ''}
-      Stan gry: ${gra.koniec ? 'Gra zakonczona' : 'Gra w trakcie'}
+  wypiszStatus(`Aktualny status: 
+      Pokój: ${nazwaPokoju(gra.pokoj)} |  
+      Pozostała energia: ${gra.energia} | 
+      Posiadane przedmioty: ${gra.karta ? 'karta' : ''} ${gra.kluczyki ? 'kluczyki' : ''} | 
+      Stan gry: ${gra.koniec ? 'Gra zakonczona' : 'Gra w trakcie'} | 
       ${gra.bron ? 'Posiadasz bron' : ''}`);
 }
 
@@ -180,6 +205,7 @@ function rozejrzyj() {
   }
 }
 function idz(kierunek) {
+  wyczyscStatus()
   wyczyscBlad()
   if(gra.energia === 0) {return}
   let nastepnyPokoj = gra.pokoj
@@ -229,6 +255,7 @@ function idz(kierunek) {
 // SEKCJA C — PRZEDMIOTY I WYGRANA
 
 function akcja(co) {
+  wyczyscStatus();
   wyczyscBlad()
   if (gra.koniec) {
     wypiszBlad("Gra została zakończona, brak możliwości wykonania akcji");
