@@ -88,18 +88,6 @@ function nazwaPokoju(numer) {
             return pokoje[4];
     }
 }
-function pomoc() {
-    console.log("Dostępne komendy: ");
-    console.log('1. start() -> rozpoczyna na nowo rozgrywke');
-    console.log('2. pomoc() -> wyświetla na nowo dostępne komendy i ważne zasady');
-    console.log('3. status() -> wyświetla status rozgrywki');
-    console.log('4. mapa() -> Wyświetla spis pokoi oraz pokój, w którym obecnie jesteś');
-    console.log('5. rozejrzyj() -> Wyświetla informacje o pokoju, w którym obecnie jesteś');
-    console.log('6. idz("prawo"), idz("lewo") -> Wykonuje akcje ruchu i kończy ture');
-    console.log('7. akcja("karta"), akcja("sekret"), akcja("kluczyki"), akcja("ucieczka") -> Wykonuje interakcje');
-    console.log(`W tej wersji gry zle wykonany ruch rowniez zuzywa energie`);
-    console.log(`[] -> pozostała energia, {} -> zużyta energia`);
-}
 function stanEnergii() {
     let en = '[]'.repeat(gra.energia);
     let depleted = '{}'.repeat(13 - gra.energia);
@@ -112,12 +100,6 @@ function pokazStatus() {
       Posiadane przedmioty: ${gra.karta ? 'karta' : ''} ${gra.kluczyki ? 'kluczyki' : ''} | 
       Stan gry: ${gra.koniec ? 'Gra zakonczona' : 'Gra w trakcie'} | 
       ${gra.bron ? 'Posiadasz bron' : ''}`);
-}
-function mapa() {
-    for (let i = 1; i <= 5; i++) {
-        console.log(`${nazwaPokoju(i)} ${i == gra.pokoj ? "-> Aktualny pokoj" : ""}`);
-    }
-    console.log("Naprzemiennie poruszaj sie lewo i prawo zaleznie od parzystosci pokoju. Ruch w zla strone cofa cie o jeden pokoj");
 }
 function rozejrzyj() {
     switch (gra.pokoj) {
