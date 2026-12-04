@@ -1,0 +1,44 @@
+
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 0 10px;
+    text-align: center;
+    background: #f5f1e8;
+    color: #3f3d38;
+  }
+  h1 {
+    color: #3d6b62;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    color: #7a746a;
+  }
+  button, input {
+    padding: 8px 16px;
+    margin: 4px;
+    font-size: 16px;
+    border: 1px solid #d8d0bf;
+    border-radius: 8px;
+  }
+  button {
+    background: #5b8a7f;
+    border-color: #5b8a7f;
+    color: white;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #47736a;
+  }
+  #mapa {
+    color: #a65f3c;
+    font-weight: bold;
+  }
+  #blad {
+    color: #b34747;
+  }
+  #stanEnergii {
+    color: #4f7a4a;
+  }

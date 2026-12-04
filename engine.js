@@ -1,6 +1,6 @@
 "use strict";
 const MAKS_ENERGIA = 13;
-const pokoje = ["Cele", "Magazyn", "Lobby", "Ściany bydunku", "Plaża", "Nieznane pomieszczenie"];
+const pokoje = ["Cele", "Magazyn", "Lobby", "Ściany budynku", "Plaża", "Nieznane pomieszczenie"];
 const stan = {
     pokoj: 1,
     energia: MAKS_ENERGIA,

@@ -1,5 +1,5 @@
 const MAKS_ENERGIA: number = 13
-const pokoje: string[] = ["Cele","Magazyn","Lobby","Ściany bydunku","Plaża","Nieznane pomieszczenie"];
+const pokoje: string[] = ["Cele","Magazyn","Lobby","Ściany budynku","Plaża","Nieznane pomieszczenie"];
 interface Stan {
     pokoj: number;
     energia: number;
