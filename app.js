@@ -190,7 +190,7 @@ function rozejrzyj() {
           }, 1500);
         }
         else
-          wypiszAkcje("Jestes już blisko plaży, przypomnij sobie czy napewno posiadasz kartę aby się na nią dostać..." +
+          wypiszAkcje("Jestes już blisko plaży, przypomnij sobie czy napewno posiadasz kartę aby się na nią dostać..." 
           + "Przydadzą się rownież kluczyki do motorówki aby raz na zawsze stąd uciec.")
       }
        break
@@ -208,6 +208,7 @@ function idz(kierunek) {
   wyczyscStatus()
   wyczyscBlad()
   if(gra.energia === 0) {return}
+  if(gra.lostFight === true) {return}
   let nastepnyPokoj = gra.pokoj
   switch (kierunek) {
     case "prawo": {
