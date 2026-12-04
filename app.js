@@ -48,14 +48,13 @@ function start() {
     gra = { ...stan };
     stanEnergii();
     wyczyscEkran();
-    console.log("UCIECZKA Z WYSPY. Epsztojek wraca za 13 tur.");
 }
 function zakonczTure() {
     gra.energia--;
     stanEnergii();
     if (gra.lostFight) {
         gra.koniec = true;
-        wypiszStanGry("Zrestartuj gre przy użyciu start() aby spróbować jeszcze raz...");
+        wypiszStanGry("Zrestartuj gre przy użyciu przycisku RESTART...");
         return;
     }
     if (gra.wygrana) {
@@ -64,7 +63,7 @@ function zakonczTure() {
     }
     else if (gra.energia === 0) {
         gra.koniec = true;
-        wypiszStanGry("PRZEGRANA. Nie uciekłeś na czas z wyspy. Wpisz start().");
+        wypiszStanGry("PRZEGRANA. Nie uciekłeś na czas z wyspy. Uzyj przycisku RESTART.");
         return;
     }
     else if (gra.energia > 0 && !gra.lostFight) {
