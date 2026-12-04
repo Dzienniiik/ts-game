@@ -21,16 +21,19 @@ function wyczyscBlad(){
   const l = document.getElementById("blad")
   l.textContent = "";
 }
-// wyczyszczenie wszystkiego oprocz energi przy rozpoczeciu gry. 
+
+function wyczyscEkran(){
+  wypiszAkcje("");
+  wyczyscBlad();
+  wypiszStanGry("");
 }
 let gra;
 
 function start() {
   
   gra = { ...stan };
-  wyczysc()
   stanEnergii()
-  
+  wyczyscEkran()
   console.log("UCIECZKA Z WYSPY. Epsztojek wraca za 13 tur.");
   pomoc();
 }
@@ -177,6 +180,7 @@ function rozejrzyj() {
   }
 }
 function idz(kierunek) {
+  wyczyscBlad()
   if(gra.energia === 0) {return}
   let nastepnyPokoj = gra.pokoj
   switch (kierunek) {
@@ -225,6 +229,7 @@ function idz(kierunek) {
 // SEKCJA C — PRZEDMIOTY I WYGRANA
 
 function akcja(co) {
+  wyczyscBlad()
   if (gra.koniec) {
     wypiszBlad("Gra została zakończona, brak możliwości wykonania akcji");
     return;
