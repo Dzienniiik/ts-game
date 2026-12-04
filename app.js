@@ -1,13 +1,21 @@
+function wypiszEnergie(energy){
+  const l = document.getElementById("stanEnergii")
+    l.textContent = energy;
+}
+
 let gra;
 
 function start() {
+  
   gra = { ...stan };
+  stanEnergii()
   console.log("UCIECZKA Z WYSPY. Epsztojek wraca za 13 tur.");
   pomoc();
 }
 
 function zakonczTure() {
   gra.energia--
+  stanEnergii();
   if(gra.lostFight) {
     gra.koniec = true
     console.log("Zrestartuj gre przy użyciu start() aby spróbować jeszcze raz...")
@@ -21,7 +29,7 @@ function zakonczTure() {
     console.log("PRZEGRANA. Nie uciekłeś na czas z wyspy. Wpisz start().");
     return
   } else if (gra.energia > 0 && !gra.lostFight) {
-    console.log("Pozostala energia: " + gra.energia);
+    stanEnergii();
     return
   }
 }
@@ -59,7 +67,9 @@ function pomoc() {
 function stanEnergii() {
   let en = '[]'.repeat(gra.energia)
   let depleted = '{}'.repeat(13 - gra.energia)
-  console.log(`Pozostała energia: ${en}${depleted}`)
+  wypiszEnergie(`Pozostała energia: ${en}${depleted}`)
+  
+  
 }
 
 function status() {
