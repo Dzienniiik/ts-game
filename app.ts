@@ -64,7 +64,6 @@ function start(): void {
   stanEnergii()
   wyczyscEkran()
   console.log("UCIECZKA Z WYSPY. Epsztojek wraca za 13 tur.");
-  pomoc();
 }
 
 function zakonczTure(): void {
