@@ -53,8 +53,40 @@ function wypiszStatus(status: string): void {
 (document.getElementById("poleAkcji") as HTMLInputElement).addEventListener("keydown", (e) => 
   {if(e.key === "Enter") wykonajAkcje();
 
-  });
+});
 
+function eksportuj(): void {
+  wyczyscBlad()
+  const l = document.getElementById("impExpJson") as HTMLInputElement;
+  l.value = exportJSON();
+  wypiszStatus("Gra wyeksportowana. Skopiuj tekst z pola.");
+}
+
+function importuj(): void {
+  wyczyscBlad()
+  wyczyscStatus()
+  const l = document.getElementById("impExpJson") as HTMLInputElement;
+  const i = l.value.trim();
+
+  if (i === "") {
+    wypiszBlad("Najpierw wklej zapis gry.");
+    return
+  }
+
+ try {
+    if (!importJSON(i)) {
+      wypiszBlad("Niepoprawne dane zapisu.");
+      return
+    }
+  } catch (e) {
+    wypiszBlad("Zle dane importu.");
+    return
+  }
+
+  wyczyscEkran()
+  stanEnergii()
+  wypiszStatus("Zaimportowano gre.");
+}
 
 let gra: Stan;
 

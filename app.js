@@ -43,6 +43,35 @@ document.getElementById("poleAkcji").addEventListener("keydown", (e) => {
     if (e.key === "Enter")
         wykonajAkcje();
 });
+function eksportuj() {
+    wyczyscBlad();
+    const l = document.getElementById("impExpJson");
+    l.value = exportJSON();
+    wypiszStatus("Gra wyeksportowana. Skopiuj tekst z pola.");
+}
+function importuj() {
+    wyczyscBlad();
+    wyczyscStatus();
+    const l = document.getElementById("impExpJson");
+    const i = l.value.trim();
+    if (i === "") {
+        wypiszBlad("Najpierw wklej zapis gry.");
+        return;
+    }
+    try {
+        if (!importJSON(i)) {
+            wypiszBlad("Niepoprawne dane zapisu.");
+            return;
+        }
+    }
+    catch (e) {
+        wypiszBlad("Zle dane importu.");
+        return;
+    }
+    wyczyscEkran();
+    stanEnergii();
+    wypiszStatus("Zaimportowano gre.");
+}
 let gra;
 function start() {
     gra = { ...stan };
