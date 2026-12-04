@@ -2,13 +2,35 @@ function wypiszEnergie(energy){
   const l = document.getElementById("stanEnergii")
     l.textContent = energy;
 }
+function wypiszAkcje(action){
+  
+  const l = document.getElementById("mozliwaAkcja")
+  l.textContent = action;
+  
+}
+function wypiszStanGry(game){
+  const l = document.getElementById("stanGry")
+  l.textContent = game;
+}
 
+function wypiszBlad(error){
+  const l = document.getElementById("blad")
+  l.textContent = error;
+}
+function wyczyscBlad(){
+  const l = document.getElementById("blad")
+  l.textContent = "";
+}
+// wyczyszczenie wszystkiego oprocz energi przy rozpoczeciu gry. 
+}
 let gra;
 
 function start() {
   
   gra = { ...stan };
+  wyczysc()
   stanEnergii()
+  
   console.log("UCIECZKA Z WYSPY. Epsztojek wraca za 13 tur.");
   pomoc();
 }
@@ -18,15 +40,15 @@ function zakonczTure() {
   stanEnergii();
   if(gra.lostFight) {
     gra.koniec = true
-    console.log("Zrestartuj gre przy użyciu start() aby spróbować jeszcze raz...")
+    wypiszStanGry("Zrestartuj gre przy użyciu start() aby spróbować jeszcze raz...")
     return
   }
   if (gra.wygrana) {
-    console.log("WYGRANA! Odpłynąłeś motorówką z wyspy Jot.E. Mozesz wrocic do domu.");
+    wypiszStanGry("WYGRANA! Odpłynąłeś motorówką z wyspy Jot.E. Mozesz wrocic do domu.");
     return
   } else if (gra.energia === 0) {
     gra.koniec = true;
-    console.log("PRZEGRANA. Nie uciekłeś na czas z wyspy. Wpisz start().");
+    wypiszStanGry("PRZEGRANA. Nie uciekłeś na czas z wyspy. Wpisz start().");
     return
   } else if (gra.energia > 0 && !gra.lostFight) {
     stanEnergii();
@@ -91,42 +113,42 @@ function mapa() {
 function rozejrzyj() {
   switch (gra.pokoj) {
     case 1:
-      console.log("W tym pokoju nie ma przedmiotów");
+      wypiszAkcje("W tym pokoju nie ma przedmiotów");
       break;
     case 2:
-      console.log(`${!gra.karta ? "Karta leży na biurku" : "Karta została już zebrana"}`);
+      wypiszAkcje(`${!gra.karta ? "Karta leży na biurku" : "Karta została już zebrana"}`);
       break;
     case 3:
-      console.log(`${!gra.kluczyki ? "Kluczyki leżą na półce" : "Kluczyki zostały już zabrane"}`);
+      wypiszAkcje(`${!gra.kluczyki ? "Kluczyki leżą na półce" : "Kluczyki zostały już zabrane"}`);
       break;
     case 4:
       if(!gra.karta) {
-        console.log("Potrzebna jest ci karta, aby dostać się do poziomu: Ściany budynku")
+        wypiszAkcje("Potrzebna jest ci karta, aby dostać się do poziomu: Ściany budynku")
         gra.pokoj -= 1
       }
       else {
         if(!gra.didFightOccur) {
-            console.log("Cos jest nie tak...")
+            wypiszAkcje("Cos jest nie tak...")
             setTimeout(() => {
-              console.log("Epsztojka pojawia się przed tobą, zasłania ci drogę do motorówki... musicie walczyć")
+              wypiszAkcje("Epsztojka pojawia się przed tobą, zasłania ci drogę do motorówki... musicie walczyć")
 
               setTimeout(() => {
                 if(gra.bron){
-                console.log("Posiadałeś broń! Epe na jej widok uciekł, a dla ciebie droga jest wolna!")
+                wypiszAkcje("Posiadałeś broń! Epe na jej widok uciekł, a dla ciebie droga jest wolna!")
                 gra.didFightOccur = true;
                 }
                 else {
                   setTimeout(() => {
-                    console.log("Twoje szanse na sukces wynoszą 25%...")
+                    wypiszAkcje("Twoje szanse na sukces wynoszą 25%...")
                     let num = Math.floor(Math.random() * (100 - 1) + 1)
                     setTimeout(() => {
                       if(num >= 75) {
-                        console.log("Udało sie! Szybko, masz czas aby uciec!!!")
+                        wypiszAkcje("Udało sie! Szybko, masz czas aby uciec!!!")
                         gra.didFightOccur = true;
                         zakonczTure()
                       }
                       else {
-                        console.log("...Przegrałeś pojedynek... Trafiasz spowrotem do celi.")
+                        wypiszAkcje("...Przegrałeś pojedynek... Trafiasz spowrotem do celi.")
                         gra.lostFight = true
                         zakonczTure()
                       }
@@ -140,18 +162,18 @@ function rozejrzyj() {
           }, 1500);
         }
         else
-          console.log("Jestes już blisko plaży, przypomnij sobie czy napewno posiadasz kartę aby się na nią dostać..." +
+          wypiszAkcje("Jestes już blisko plaży, przypomnij sobie czy napewno posiadasz kartę aby się na nią dostać..." +
           + "Przydadzą się rownież kluczyki do motorówki aby raz na zawsze stąd uciec.")
       }
        break
     case 5:
       if (!gra.kluczyki)
-        console.log("Aby uciec, potrzebujesz kluczyków");
+        wypiszAkcje("Aby uciec, potrzebujesz kluczyków");
       else
-        console.log("Możesz uciec z wyspy, użyj akcja('ucieczka')!");
+        wypiszAkcje("Możesz uciec z wyspy, użyj akcja('ucieczka')!");
       break;
     default:
-      console.log("Nieznane pomieszczenie");
+      wypiszBlad("Nieznane pomieszczenie");
   }
 }
 function idz(kierunek) {
@@ -165,7 +187,7 @@ function idz(kierunek) {
         nastepnyPokoj -= 1
 
       if(nastepnyPokoj == 0) {
-        console.log("Napotkales sciane!")
+        wypiszBlad("Napotkales sciane!")
         nastepnyPokoj = 1
       }
       zakonczTure()
@@ -179,11 +201,11 @@ function idz(kierunek) {
         nastepnyPokoj -= 1
       
       if(nastepnyPokoj == 0) {
-        console.log("Napotkales sciane!")
+        wypiszBlad("Napotkales sciane!")
         nastepnyPokoj = 1
       }
       if(nastepnyPokoj == 6) {
-        console.log("Idziesz w złym kierunku...")
+        wypiszBlad("Idziesz w złym kierunku...")
         nastepnyPokoj = 5
       }
       zakonczTure()
@@ -191,7 +213,7 @@ function idz(kierunek) {
     }
 
     default: {
-      console.log("Nieznany kierunek! Sprobuj jeszcze raz.");
+      wypiszBlad("Nieznany kierunek! Sprobuj jeszcze raz.");
       return;
     }
   }
@@ -204,32 +226,32 @@ function idz(kierunek) {
 
 function akcja(co) {
   if (gra.koniec) {
-    console.log("Gra została zakończona, brak możliwości wykonania akcji");
+    wypiszBlad("Gra została zakończona, brak możliwości wykonania akcji");
     return;
   }
 
   switch (co) {
     case "karta":
       if (!gra.karta && gra.pokoj == 2) {
-        console.log("Podniesiono karte! Czujesz ze cos tutaj jeszcze moze byc...");
+        wypiszAkcje("Podniesiono karte! Czujesz ze cos tutaj jeszcze moze byc...");
         zakonczTure();
         if (!gra.koniec) gra.karta = true;
       } else if (gra.karta && gra.pokoj == 2) {
-        console.log("Podniesiono juz karte");
+        wypiszBlad("Podniesiono juz karte");
       } else if (gra.pokoj != 2) {
-        console.log("Akcja wykonana w niewlasciwym pokokju");
+        wypiszBlad("Akcja wykonana w niewlasciwym pokokju");
       }
       break;
 
     case "kluczyki":
       if (!gra.kluczyki && gra.pokoj == 3) {
-        console.log("Podniesiono kluczyki!");
+        wypiszAkcje("Podniesiono kluczyki!");
         zakonczTure();
         if (!gra.koniec) gra.kluczyki = true;
       } else if (gra.kluczyki && gra.pokoj == 3) {
-        console.log("Podniesiono juz kluczyki");
+        wypiszBlad("Podniesiono juz kluczyki");
       } else if (gra.pokoj != 3) {
-        console.log("Akcja wykonana w niewlasciwym pokokju");
+        wypiszBlad("Akcja wykonana w niewlasciwym pokokju");
       }
       break;
 
@@ -239,9 +261,9 @@ function akcja(co) {
         gra.koniec = true
         zakonczTure()
       } else if (gra.pokoj != 5) {
-        console.log("Akcja wykonana w niewlasciwym pokokju");
+        wypiszBlad("Akcja wykonana w niewlasciwym pokokju");
       } else {
-        console.log("Do ucieczki potrzebujesz kluczyków");
+        wypiszAkcje("Do ucieczki potrzebujesz kluczyków");
       }
       break;
     
@@ -249,21 +271,21 @@ function akcja(co) {
       if(gra.pokoj == 2 && !gra.bron) {
         let num = Math.floor(Math.random() * (100 - 1) + 1)
         if(num > 80) {
-          console.log("Znalazles sekretna bron na epsztojke!")
+          wypiszAkcje("Znalazles sekretna bron na epsztojke!")
           gra.bron = true
         }
         else
-          console.log("Nic nie znalazles... ale możesz szukać dalej!")
+          wypiszAkcje("Nic nie znalazles... ale możesz szukać dalej!")
         zakonczTure()
       }
       else if(gra.pokoj == 2 && gra.bron) 
-        console.log("Znalazłeś już broń! Nie ma tutaj już innych przedmiotów")
+        wypiszAkcje("Znalazłeś już broń! Nie ma tutaj już innych przedmiotów")
       else
-        console.log("Akcja wykonana w złym pokoju")
+        wypiszBlad("Akcja wykonana w złym pokoju")
       break;
 
     default:
-      console.log("Nieznany przedmiot");
+      wypiszBlad("Nieznany przedmiot");
       break;
   }
 }
